@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAS Sejarah Tingkat Lanjut - Kelas XII Semester 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0b0f19;
+      --bg-surface: rgba(17, 24, 39, 0.72);
+      --bg-surface-solid: #111827;
+      --bg-elevated: rgba(30, 41, 59, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-active: rgba(129, 140, 248, 0.55);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #6366f1;
+      --accent-violet: #8b5cf6;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.15);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(139, 92, 246, 0.12), transparent 42%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.4); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(129, 140, 248, 0.6); }
+
+    /* Layout Structure */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 270px;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border-subtle);
+      padding: 1.5rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+      transition: transform 0.28s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.25rem 0.5rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.25rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-violet));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(139, 92, 246, 0.14));
+      border-color: var(--border-active);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 99px;
+      background: rgba(99, 102, 241, 0.22);
+      color: #c7d2fe;
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .main-wrapper {
+      flex: 1;
+      margin-left: 270px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 15, 25, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.9rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .page-title-group h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .page-title-group p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .header-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 0.45rem 0.9rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+
+    .mini-bar {
+      width: 90px;
+      height: 6px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-violet));
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    /* Content Area */
+    .content-area {
+      padding: 1.75rem;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      transition: var(--transition);
+    }
+
+    .card-hover:hover {
+      border-color: rgba(129, 140, 248, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-violet));
+      color: #fff;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--border-active);
+      background: rgba(51, 65, 85, 0.85);
+    }
+
+    .btn-success {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Grids */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .action-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      text-align: left;
+    }
+
+    .action-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Progress Bar Large */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 0.65rem 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-violet));
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    /* Question Editor & Quiz Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .badge-accent {
+      background: rgba(99, 102, 241, 0.18);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .badge-warning {
+      background: var(--warning-bg);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .question-text {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: pre-line;
+      margin-bottom: 1.35rem;
+      line-height: 1.7;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: rgba(30, 41, 59, 0.45);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.93rem;
+    }
+
+    .option-item:hover {
+      background: rgba(51, 65, 85, 0.55);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .option-item.selected {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(139, 92, 246, 0.18));
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .option-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .option-item.selected .option-key {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Number Grid Navigator */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .num-btn {
+      aspect-ratio: 1;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(30, 41, 59, 0.45);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .num-btn:hover {
+      border-color: rgba(148, 163, 184, 0.45);
+      color: #fff;
+    }
+
+    .num-btn.filled {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(139, 92, 246, 0.3));
+      border-color: rgba(129, 140, 248, 0.55);
+      color: #fff;
+    }
+
+    .num-btn.flagged::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .num-btn.current {
+      outline: 2px solid #f8fafc;
+      outline-offset: 1px;
+      color: #fff;
+    }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(30, 41, 59, 0.42);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: rgba(100, 116, 139, 0.35);
+      transition: 0.25s;
+      border-radius: 99px;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+    }
+
+    .switch input:checked + .slider {
+      background: linear-gradient(135deg, var(--accent), var(--accent-violet));
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Radio Option Cards for Quiz Setup */
+    .mode-option {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(30, 41, 59, 0.42);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mode-option:hover:not(.disabled) {
+      border-color: var(--border-active);
+    }
+
+    .mode-option.selected {
+      background: rgba(99, 102, 241, 0.16);
+      border-color: var(--accent);
+    }
+
+    .mode-option.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed rgba(129, 140, 248, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      background: rgba(30, 41, 59, 0.32);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    /* Review List */
+    .review-item {
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .review-correct {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+
+    .review-wrong {
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.32);
+    }
+
+    .review-empty {
+      background: rgba(100, 116, 139, 0.08);
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 0.8rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-body {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #1e293b;
+      border: 1px solid var(--border-active);
+      color: #f8fafc;
+      padding: 0.75rem 1.05rem;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 35;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open {
+        display: block;
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .topbar {
+        padding: 0.85rem 1rem;
+      }
+      .content-area {
+        padding: 1.1rem;
+      }
+      .header-progress .mini-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ASAS Sejarah</h1>
+          <span>Tingkat Lanjut • XII Sem 1</span>
+        </div>
+      </div>
+
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn active" data-view="dashboard" onclick="navigateTo('dashboard')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="keys" onclick="navigateTo('keys')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span>Isi Kunci Jawaban</span>
+            <span id="navKeyBadge" class="nav-badge">0/40</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="import" onclick="navigateTo('import')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Impor Kunci (.txt)</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="practice" onclick="navigateTo('practice')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Mode Latihan</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="history" onclick="navigateTo('history')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Riwayat Latihan</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div style="margin-bottom:0.35rem; color:var(--text-secondary); font-weight:500;">Penyimpanan Lokal Aktif</div>
+        Data tersimpan otomatis di browser Anda (40 Butir Soal).
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar(true)" aria-label="Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-title-group">
+            <h2 id="headerTitle">ASAS Sejarah Tingkat Lanjut</h2>
+            <p id="headerSubtitle">Kelas XII Semester 1 • Dashboard Utama</p>
+          </div>
+        </div>
+
+        <div class="header-progress" title="Progress Pengisian Kunci Jawaban">
+          <span style="color:var(--text-secondary);">Kunci:</span>
+          <strong id="headerKeyCount">0/40</strong>
+          <div class="mini-bar">
+            <div id="headerKeyBar" class="mini-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </header>
+
+      <main id="appContent" class="content-area"></main>
+    </div>
+  </div>
+
+  <!-- Custom Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="modalTitle" class="modal-title">Konfirmasi</h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA 40 SOAL ASAS SEJARAH TINGKAT LANJUT KELAS XII SEMESTER 1 (UTUH)
+    // =========================================================================
+    const BASE_QUESTIONS = [
+      {
+        id: 1,
+        question: "Persaingan kolonialisme dan industri di Eropa menjelang Perang Dunia I membuat negara-negara berusaha memperluas pengaruhnya. Apa dampak utama dari kondisi ini?",
+        options: {
+          A: "Meningkatnya kerja sama ekonomi antarnegara Eropa",
+          B: "Terciptanya perdagangan bebas tanpa hambatan tarif",
+          C: "Munculnya persaingan politik dan militer antar kekaisaran",
+          D: "Terbentuknya Perserikatan Bangsa-Bangsa sebagai wadah perdamaian",
+          E: "Melemahnya ambisi ekspansi negara Eropa ke luar benua"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 2,
+        question: "Salah satu sebab umum meletusnya Perang Dunia I adalah politik kolonialisme dan imperialisme. Faktor ini terutama dipicu oleh…",
+        options: {
+          A: "Persaingan negara-negara Eropa dalam mendapatkan wilayah jajahan untuk bahan baku dan pasar.",
+          B: "Keinginan Jerman untuk merebut Alsace-Lorraine dari Prancis.",
+          C: "Perebutan kekuasaan politik antara Austria dan Serbia di Balkan.",
+          D: "Pembunuhan Franz Ferdinand oleh Gavrilo Princip.",
+          E: "Upaya Rusia melindungi Serbia dari invasi Austria-Hongaria."
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 3,
+        question: "Revolusi Rusia pada 1917 menyebabkan perubahan besar dalam jalannya Perang Dunia I. Salah satu dampaknya adalah…",
+        options: {
+          A: "Rusia semakin memperkuat aliansinya dengan Jerman",
+          B: "Rusia mundur dari Perang Dunia I",
+          C: "Rusia memperluas wilayahnya hingga Eropa Tengah",
+          D: "Rusia mengirim bantuan militer ke Amerika Serikat",
+          E: "Rusia bersekutu dengan Italia melawan Blok Sentral"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 4,
+        question: "Perhatikan informasi yang dialami Amerika Serikat pada periode Perang Dunia I berikut:\n• Kapal Lusitania ditenggelamkan (1915)\n• Kebijakan kapal selam tak terbatas Jerman\n• Telegram Zimmerman terbongkar\nDari tiga faktor tersebut, dapat disimpulkan bahwa…",
+        options: {
+          A: "Jerman berusaha meminimalisir konflik dengan Amerika Serikat",
+          B: "Amerika Serikat tidak memiliki alasan kuat untuk ikut perang",
+          C: "Inggris menyembunyikan fakta agar perang tidak meluas",
+          D: "Amerika Serikat semakin terdorong untuk masuk ke Perang Dunia I",
+          E: "Rusia semakin memperkuat aliansinya dengan Amerika Serikat"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 5,
+        question: "Terbentuknya Liga Bangsa-Bangsa (LBB) setelah Perang Dunia I menunjukkan adanya upaya perdamaian dunia. Namun, mengapa LBB dianggap gagal dalam menjalankan fungsinya?",
+        options: {
+          A: "Tidak mendapat dukungan dari Jerman dan Italia sejak awal berdiri.",
+          B: "Hanya fokus pada masalah ekonomi, bukan politik.",
+          C: "Lebih mementingkan hubungan dagang antarnegara.",
+          D: "Mewakili kepentingan kolonial Belanda dan Inggris di Asia.",
+          E: "Tidak memiliki kekuatan militer untuk menegakkan keputusan."
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 6,
+        question: "Peran perempuan meningkat drastis setelah Perang Dunia I. Hal ini terutama disebabkan oleh…",
+        options: {
+          A: "Kaum muda laki-laki banyak gugur di medan perang.",
+          B: "Banyaknya laki-laki yang menolak bekerja setelah perang.",
+          C: "Perempuan lebih terampil dalam industri pertanian dan manufaktur.",
+          D: "Adanya kebijakan pemerintah yang hanya mempekerjakan perempuan.",
+          E: "Perempuan lebih mudah menerima upah rendah daripada laki-laki."
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 7,
+        question: "Tokoh yang menjadi pemimpin gerakan fasisme di Italia adalah…",
+        options: {
+          A: "Adolf Hitler",
+          B: "Josef Stalin",
+          C: "Benito Mussolini",
+          D: "Winston Churchill",
+          E: "Franklin D. Roosevelt"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 8,
+        question: "Militerisme di Jepang berkembang pesat pada masa sebelum Perang Dunia II karena…",
+        options: {
+          A: "Jepang berhasil merebut wilayah koloni Inggris",
+          B: "Jepang menolak ikut serta dalam perekonomian dunia",
+          C: "Jepang mengandalkan kekuatan diplomasi damai",
+          D: "Jepang dikuasai langsung oleh pemerintahan kolonial Eropa",
+          E: "Jepang ingin memperluas wilayah untuk memenuhi kebutuhan industri"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 9,
+        question: "Sebab khusus Perang Dunia II di Eropa adalah serangan kilat (blitzkrieg) Jerman terhadap Polandia. Strategi blitzkrieg dicirikan dengan…",
+        options: {
+          A: "pertempuran laut yang berkepanjangan",
+          B: "blokade ekonomi untuk melemahkan lawan",
+          C: "perang diplomasi tanpa melibatkan militer",
+          D: "serangan mendadak cepat dengan koordinasi darat dan udara",
+          E: "pertempuran gerilya jangka panjang"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 10,
+        question: "Perhatikan kutipan berikut:\n“Pertempuran Stalingrad (1942-1943) dianggap sebagai salah satu turning point karena untuk pertama kalinya Jerman kalah telak dari Uni Soviet.”\nBerdasarkan kutipan tersebut, apa makna istilah turning point dalam konteks Perang Dunia II?",
+        options: {
+          A: "Titik awal keberhasilan Jerman memperluas wilayah.",
+          B: "Titik balik yang mengubah arah perang melawan Jerman.",
+          C: "Titik puncak kemenangan Jerman sebelum kalah.",
+          D: "Titik ketika Sekutu resmi mendeklarasikan perang.",
+          E: "Titik akhir ketika perang di Eropa selesai."
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 11,
+        question: "Latar belakang utama Jepang melakukan ekspansi ke Asia Tenggara adalah…",
+        options: {
+          A: "Jepang ingin menyebarkan ideologi demokrasi di Asia",
+          B: "Jepang ingin membangun aliansi ekonomi dengan negara Barat",
+          C: "Jepang takut dengan dominasi kolonialisme Belanda dan Inggris",
+          D: "Jepang ingin menjadikan Asia Tenggara sebagai pusat perdagangan dunia",
+          E: "Jepang mengalami kekurangan sumber daya alam untuk industrinya"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 12,
+        question: "Peristiwa yang menandai berakhirnya Perang Pasifik adalah…",
+        options: {
+          A: "Serangan Jepang ke Pearl Harbor",
+          B: "Penyerahan Belanda kepada Jepang di Indonesia",
+          C: "Penandatanganan penyerahan Jepang di USS Missouri",
+          D: "Jatuhnya Singapura ke tangan Jepang",
+          E: "Pertempuran Burma melawan Inggris"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 13,
+        question: "Salah satu hasil Konferensi Postdam adalah pembagian wilayah Jerman. Bagaimana keputusan tersebut dijalankan?",
+        options: {
+          A: "Jerman dibagi menjadi dua negara: Barat dan Timur",
+          B: "Jerman dibagi menjadi empat wilayah pendudukan Sekutu",
+          C: "Jerman tetap bersatu tetapi diawasi oleh PBB",
+          D: "Jerman dilebur ke dalam Uni Soviet dan Amerika Serikat",
+          E: "Jerman diserahkan sepenuhnya kepada Inggris dan Prancis"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 14,
+        question: "Peristiwa yang menandai berakhirnya Perang Pasifik adalah…",
+        options: {
+          A: "Serangan Jepang ke Pearl Harbor",
+          B: "Penyerahan Belanda kepada Jepang di Indonesia",
+          C: "Jatuhnya Singapura ke tangan Jepang",
+          D: "Penandatanganan penyerahan Jepang di USS Missouri",
+          E: "Pertempuran Burma melawan Inggris"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 15,
+        question: "Bangkitnya nasionalisme Asia-Afrika pada awal abad 20 menunjukkan adanya kesadaran bersama. Faktor yang paling mendorong munculnya gerakan kemerdekaan di berbagai wilayah adalah …",
+        options: {
+          A: "Kesadaran akan kemampuan bangsa sendiri setelah melihat Jepang menang atas Rusia.",
+          B: "Kekalahan negara-negara Eropa dalam Perang Dunia I.",
+          C: "Keinginan bangsa Asia-Afrika meniru sistem ekonomi liberal Barat.",
+          D: "Keberhasilan bangsa Asia-Afrika mengusir bangsa Arab dari wilayahnya.",
+          E: "Ketergantungan bangsa Asia-Afrika terhadap produk industri Eropa."
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 16,
+        question: "Penjajahan bangsa Barat sering menimbulkan penderitaan rakyat akibat penindasan, pajak tinggi, kerja paksa, dan eksploitasi sumber daya. Kondisi ini membuat masyarakat terjajah semakin menyadari pentingnya memperjuangkan kemerdekaan. Berdasarkan uraian tersebut, faktor utama yang mendorong munculnya nasionalisme adalah …",
+        options: {
+          A: "Penderitaan dan kesengsaraan akibat imperialisme",
+          B: "Kemenangan Jepang atas Rusia",
+          C: "Kemajuan sosial dan budaya",
+          D: "Semangat kejayaan masa lalu",
+          E: "Perubahan sistem ekonomi dunia"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 17,
+        question: "Gerakan nasionalisme India muncul seiring berkembangnya golongan terpelajar yang terinspirasi oleh gagasan nasionalisme dan demokrasi di Barat. Tokoh penting yang memimpin gerakan ini adalah Mahatma Gandhi yang dikenal sebagai Bapak Bangsa India. Mengapa golongan terpelajar memiliki peran penting dalam membangkitkan nasionalisme India?",
+        options: {
+          A: "Karena mereka memiliki kekuatan ekonomi besar dibanding rakyat biasa",
+          B: "Karena mereka diangkat langsung oleh penjajah Inggris",
+          C: "Karena mereka memiliki senjata modern untuk melawan Inggris",
+          D: "Karena mereka didukung penuh oleh kerajaan-kerajaan di India",
+          E: "Karena mereka dapat mengakses pemikiran modern dari Barat"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 18,
+        question: "Setelah Perang Dunia I, muncul gerakan untuk menyelamatkan Turki dari kehancuran. Gerakan ini dikenal dengan nama Turki Muda. Siapakah tokoh utama yang menjadi penggerak gerakan tersebut?",
+        options: {
+          A: "Sultan Mehmed VI",
+          B: "Mustafa Kemal Pasha",
+          C: "Ismail Pasha",
+          D: "Abdul Hamid II",
+          E: "Enver Pasha"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 19,
+        question: "Kebijakan apartheid di Afrika Selatan menimbulkan penderitaan panjang bagi mayoritas penduduk kulit hitam. Jika dilihat dari sudut pandang nasionalisme, perjuangan Nelson Mandela menentang apartheid mencerminkan …",
+        options: {
+          A: "Perjuangan untuk mempertahankan sistem tradisional masyarakat kulit hitam",
+          B: "Usaha untuk memperkuat dominasi politik kulit putih di Afrika Selatan",
+          C: "Upaya untuk mengembalikan kekuasaan Eropa di Afrika Selatan",
+          D: "Perlawanan untuk menegakkan persamaan hak sebagai bagian dari bangsa yang merdeka",
+          E: "Tindakan kompromi yang menguntungkan pihak kolonial"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 20,
+        question: "Perang kemerdekaan Angola berlangsung selama lebih dari 13 tahun. Jika ditinjau dari sudut pandang nasionalisme, faktor utama yang membuat rakyat Angola gigih melawan Portugis adalah …",
+        options: {
+          A: "Keinginan untuk mempertahankan status koloni Portugis",
+          B: "Dukungan penuh dari Portugis untuk kemerdekaan Angola",
+          C: "Perlawanan terhadap pemaksaan menanam kapas yang merugikan rakyat",
+          D: "Keinginan rakyat Angola untuk memperkuat dominasi bangsa Eropa",
+          E: "Tekad Angola untuk tetap berada di bawah kekuasaan colonial"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 21,
+        question: "Perhatikan organisasi – organisasi regional global berikut :\n1. NATO\n2. ANZUS\n3. SEATO\n4. Cominform\n5. Pakta Warsawa\nSelama masa Perang Dingin, negara-negara Blok Barat membentuk berbagai aliansi pertahanan untuk membendung pengaruh komunisme di berbagai wilayah dunia. Dari daftar berikut, manakah yang merupakan organisasi pertahanan yang termasuk ke dalam Blok Barat?",
+        options: {
+          A: "(1), (2), dan (3)",
+          B: "(1), (3), dan (4)",
+          C: "(1), (4), dan (5)",
+          D: "(2), (3), dan (5)",
+          E: "(1), (2), dan (5)"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 22,
+        question: "Kegiatan spionase selama Perang Dingin dilakukan oleh dua badan intelijen utama dari dua negara adidaya. Tujuan utama dari kegiatan ini adalah ….",
+        options: {
+          A: "Menjalin kerja sama ekonomi antara Blok Barat dan Blok Timur",
+          B: "Mencari informasi rahasia dan memengaruhi negara lain demi kepentingan politik masing-masing",
+          C: "Melakukan pertukaran budaya dan pendidikan antara Amerika Serikat dan Uni Soviet",
+          D: "Membantu negara-negara berkembang dalam mengatasi kemiskinan",
+          E: "Menyelenggarakan perundingan damai antara kedua blok"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 23,
+        question: "Salah satu contoh keterlibatan CIA dalam konflik selama Perang Dingin adalah perannya dalam ….",
+        options: {
+          A: "Krisis Rudal Kuba",
+          B: "Pembangunan Tembok Berlin di Jerman Timur",
+          C: "Perjanjian START antara AS dan Uni Soviet",
+          D: "Invasi Teluk Babi untuk menggulingkan Fidel Castro di Kuba",
+          E: "Pembentukan Pakta Warsawa"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 24,
+        question: "Perlombaan senjata antara Amerika Serikat dan Uni Soviet pada masa Perang Dingin menimbulkan kekhawatiran dunia karena ….",
+        options: {
+          A: "Dapat memicu perang dagang antarnegara Blok Timur dan Blok Barat",
+          B: "Menyebabkan keruntuhan ekonomi negara-negara Eropa Timur",
+          C: "Berpotensi memicu perang nuklir yang membahayakan kehidupan di bumi",
+          D: "Menyebabkan persaingan di bidang pertanian dan industri berat",
+          E: "Membuat PBB kehilangan peran dalam menjaga perdamaian dunia"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 25,
+        question: "Tujuan utama dilaksanakannya perundingan SALT (Strategic Arms Limitation Talks) antara Amerika Serikat dan Uni Soviet adalah ….",
+        options: {
+          A: "Meningkatkan kerja sama ekonomi antara Blok Barat dan Blok Timur",
+          B: "Membangun kembali hubungan diplomatik dengan negara-negara berkembang",
+          C: "Membentuk sistem pertahanan bersama di kawasan Eropa",
+          D: "Menyebarkan ideologi masing-masing ke negara-negara Dunia Ketiga",
+          E: "Membatasi dan mengendalikan perlombaan senjata nuklir yang membahayakan umat manusia"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 26,
+        question: "Salah satu peristiwa penting yang menandai berakhirnya Perang Dingin adalah ….",
+        options: {
+          A: "Penandatanganan Perjanjian SEATO di Asia Tenggara",
+          B: "Deklarasi Malta tahun 1989 antara George Bush dan Mikhail Gorbachev",
+          C: "Pembentukan Pakta Warsawa oleh Uni Soviet",
+          D: "Krisis Rudal Kuba antara AS dan Uni Soviet",
+          E: "Pendirian Tembok Berlin sebagai simbol perpecahan Jerman"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 27,
+        question: "Salah satu perubahan besar yang terjadi setelah berakhirnya Perang Dingin adalah ….",
+        options: {
+          A: "Dunia kembali terbagi menjadi dua blok ideologi besar",
+          B: "Dominasi Uni Soviet di Eropa Timur semakin kuat",
+          C: "Dunia berubah dari sistem bipolar menjadi multipolar dengan munculnya banyak kekuatan baru",
+          D: "Jepang kehilangan pengaruh ekonominya di Asia Pasifik",
+          E: "Negara-negara Barat menolak kerja sama ekonomi global"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 28,
+        question: "Salah satu dampak positif berakhirnya Perang Dingin dalam bidang ekonomi adalah ….",
+        options: {
+          A: "Negara berkembang semakin tertinggal dalam industrialisasi",
+          B: "Investasi asing menurun karena ketidakpastian politik global",
+          C: "Negara-negara dunia menutup diri dari perdagangan bebas",
+          D: "Terbentuknya blok ekonomi yang bersifat tertutup antarnegara",
+          E: "Munculnya konsep globalisasi ekonomi dan peningkatan kerja sama internasional"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 29,
+        question: "Konflik Korea (1950–1953) berakhir dengan penandatanganan Perjanjian Panmunjom yang menegaskan terbentuknya dua negara Korea. Berdasarkan kondisi geopolitik saat itu, dampak jangka panjang dari hasil perang tersebut terhadap kawasan Asia Timur adalah ….",
+        options: {
+          A: "Terciptanya stabilitas politik di Semenanjung Korea berkat dominasi militer PBB.",
+          B: "Berakhirnya pengaruh ideologi komunis di Asia Timur akibat kekalahan Korea Utara.",
+          C: "Munculnya ketegangan baru antara blok Barat dan Timur yang memperkuat rivalitas global.",
+          D: "Meningkatnya peran Jepang sebagai mediator perdamaian antara Korea Utara dan Selatan.",
+          E: "Berkurangnya keterlibatan Amerika Serikat dalam urusan politik di Asia Timur."
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 30,
+        question: "Revolusi Kuba tahun 1959 membuat Fidel Castro berkuasa dan mengubah arah politik negaranya. Perubahan yang paling besar setelah revolusi tersebut adalah ….",
+        options: {
+          A: "Kuba menjadi sekutu utama Amerika Serikat di Amerika Latin",
+          B: "Fidel Castro menyerahkan kekuasaan kepada Fulgencio Batista",
+          C: "Hubungan Kuba dengan Amerika Serikat semakin erat",
+          D: "Kuba berubah menjadi negara komunis yang dekat dengan Uni Soviet",
+          E: "Kuba menjadi anggota Pakta Warsawa di Eropa Timur"
+        },
+        type: "single",
+        correctAnswer: null
+      },
+      {
+        id: 31,
+        question: "Anggota dari Triple Alliance (Aliansi Tiga) yang terbentuk sebelum Perang Dunia I terdiri dari negara-negara berikut …",
+        options: {
+          A: "Jerman",
+          B: "Austria–Hongaria",
+          C: "Italia",
+          D: "Inggris",
+          E: "Prancis"
+        },
+        type: "multiple",
+        correctAnswer: []
+      },
+      {
+        id: 32,
+        question: "Faktor-faktor yang menjadi penyebab meletusnya Perang Dunia II antara lain adalah…",
+        options: {
+          A: "Munculnya perselisihan liberalisme dan komunisme",
+          B: "Jerman menerima sepenuhnya isi Perjanjian Versailles",
+          C: "Liga Bangsa-Bangsa gagal menjalankan tugasnya",
+          D: "Munculnya politik aliansi antarnegara",
+          E: "Bangkitnya paham ultranasionalisme di Jerman"
+        },
+        type: "multiple",
+        correctAnswer: []
+      },
+      {
+        id: 33,
+        question: "Dampak Perang Vietnam terhadap pembagian wilayah dan politik di Vietnam berdasarkan Perjanjian Jenewa antara lain…",
+        options: {
+          A: "Vietnam menjadi satu negara tunggal tanpa campur tangan Prancis",
+          B: "Vietnam dibagi menjadi Vietnam Utara di bawah Ho Chi Minh dan Vietnam Selatan di bawah Raja Bao Dai",
+          C: "Pasukan Vietnam berhasil menguasai benteng Prancis di Dien Phu pada 1954",
+          D: "Pasukan Prancis ditarik mundur dari Vietnam Utara",
+          E: "Pada tahun 1955 diadakan pemilihan umum untuk menentukan status Vietnam"
+        },
+        type: "multiple",
+        correctAnswer: []
+      },
+      {
+        id: 34,
+        question: "Faktor-faktor yang menyebabkan Jerman dan Jepang berkembang sebagai negara industri setelah Perang Dunia II antara lain…",
+        options: {
+          A: "Amerika Serikat memberikan modal untuk membangun kembali industri mereka yang hancur",
+          B: "Jepang meniru model pendidikan dan ilmu pengetahuan dari negara-negara Barat",
+          C: "Jepang sepenuhnya meninggalkan tradisi dan kebudayaan sendiri untuk mengikuti Barat",
+          D: "Ketakutan negara-negara Barat bahwa Jerman dan Jepang yang lemah akan berpaling ke Uni Soviet",
+          E: "Globalisasi dan perkembangan perusahaan multinasional mendukung penyebaran sistem ekonomi liberal"
+        },
+        type: "multiple",
+        correctAnswer: []
+      },
+      {
+        id: 35,
+        question: "Faktor-faktor yang mendorong munculnya nasionalisme di Asia antara lain adalah…",
+        options: {
+          A: "Kekalahan Jepang atas Rusia pada tahun 1905",
+          B: "Kenangan kejayaan masa lampau sebelum masuknya imperialisme Barat",
+          C: "Penderitaan dan kesengsaraan akibat imperialisme",
+          D: "Munculnya golongan cendekiawan yang menentang penjajah",
+          E: "Kemajuan dalam bidang politik, sosial, ekonomi, dan kebudayaan"
+        },
+        type: "multiple",
+        correctAnswer: []
+      },
+      {
+        id: 36,
+        question: "Faktor-faktor yang menjadi latar belakang munculnya Perang Dingin antara lain adalah…",
+        options: {
+          A: "Inggris dan Prancis menjadi negara komunis untuk menyaingi Uni Soviet",
+          B: "Amerika Serikat muncul sebagai negara pemenang perang dan membantu negara-negara Eropa Barat",
+          C: "Uni Soviet membebaskan Eropa Timur dari Jerman dan memperluas pengaruh komunis",
+          D: "Negara-negara baru merdeka di luar Eropa memunculkan kelompok negara maju dan berkembang",
+          E: "Jerman kembali menjadi kekuatan militer utama di Eropa setelah Perang Dunia II"
+        },
+        type: "multiple",
+        correctAnswer: []
+      },
+      {
+        id: 37,
+        question: "Dalam bidang politik, pengaruh Perang Dingin tampak dari kebijakan Amerika Serikat dan Uni Soviet berikut ini, yaitu…",
+        options: {
+          A: "Amerika Serikat mendorong negara-negara berkembang untuk menerapkan sistem demokrasi",
+          B: "Negara-negara yang kalah perang seperti Jerman dan Jepang diarahkan untuk mengembangkan sistem kapitalisme",
+          C: "Uni Soviet menjalankan pemerintahan dengan sistem liberal agar rakyat bebas berpendapat",
+          D: "Negara-negara di bawah pengaruh Uni Soviet yang menyimpang akan ditindak tegas",
+          E: "Politik pecah belah menyebabkan negara-negara seperti Korea, Vietnam, dan Jerman justru bersatu di bawah satu pemerintahan"
+        },
+        type: "multiple",
+        correctAnswer: []
+      },
+      {
+        id: 38,
+        question: "Kegiatan spionase pada masa Perang Dingin dilakukan oleh kedua negara adidaya, Amerika Serikat dan Uni Soviet. Manakah dari pernyataan berikut yang termasuk kegiatan spionase tersebut?",
+        options: {
+          A: "CIA membantu orang Kuba di perantauan menyerang Kuba pada Insiden Teluk Babi (1961)",
+          B: "KGB berusaha memperoleh informasi rahasia mengenai negara-negara di bawah pengaruh Uni Soviet",
+          C: "CIA dan KGB membantu menciptakan ketegangan global",
+          D: "KGB mendirikan blok ekonomi untuk negara-negara Asia Tenggara",
+          E: "CIA membentuk NATO untuk membendung komunisme"
+        },
+        type: "multiple",
+        correctAnswer: []
+      },
+      {
+        id: 39,
+        question: "Upaya meredakan ketegangan Perang Dingin dilakukan melalui beberapa cara. Manakah dari berikut ini yang termasuk upaya meredakan Perang Dingin?",
+        options: {
+          A: "Upaya kedua negara adidaya untuk membatasi dan mengurangi persenjataan nuklir",
+          B: "Upaya negara berkembang melalui konferensi dan forum kerja sama internasional",
+          C: "Pengembangan senjata nuklir baru oleh Uni Soviet dan Amerika Serikat",
+          D: "Perebutan wilayah jajahan untuk memperluas pengaruh ideologi",
+          E: "Upaya PBB dalam mengurangi risiko perang nuklir dan membantu negara nonnuklir"
+        },
+        type: "multiple",
+        correctAnswer: []
+      },
+      {
+        id: 40,
+        question: "Berdirinya ASEAN dipengaruhi oleh beberapa faktor. Manakah dari berikut ini yang termasuk latar belakang berdirinya ASEAN?",
+        options: {
+          A: "Perbedaan sistem politik antarnegara di Asia Tenggara",
+          B: "Berakhirnya konfrontasi antara Indonesia, Malaysia, dan Filipina",
+          C: "Persamaan senasib akibat pernah dijajah bangsa asing",
+          D: "Persamaan bahasa, kebudayaan, dan pola kehidupan",
+          E: "Persamaan tingkat ekonomi"
+        },
+        type: "multiple",
+        correctAnswer: []
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      ANSWER_KEYS: 'asas_sejarah_xii_keys_v1',
+      HISTORY: 'asas_sejarah_xii_history_v1',
+      ANSWERED_IDS: 'asas_sejarah_xii_answered_ids_v1',
+      WRONG_IDS: 'asas_sejarah_xii_wrong_ids_v1'
+    };
+
+    const state = {
+      currentView: 'dashboard', // dashboard | keys | import | practice | quiz | result | history
+      questions: [],
+      history: [],
+      answeredIds: new Set(),
+      wrongIds: new Set(),
+
+      // Mode Isi Kunci
+      keyEditorIndex: 0,
+      keyFilterUnfilled: false,
+
+      // Mode Impor
+      importPreview: null,
+
+      // Pengaturan Latihan
+      quizConfig: {
+        mode: 'all', // all | single | multiple | unanswered | wrong
+        shuffle: false,
+        useTimer: false
+      },
+
+      // Sesi Latihan Berlangsung
+      quizSession: null,
+      timerInterval: null,
+
+      // Hasil Terakhir
+      lastResult: null
+    };
+
+    function initApp() {
+      // Kloning struktur dasar soal
+      state.questions = BASE_QUESTIONS.map(q => ({
+        ...q,
+        options: { ...q.options },
+        correctAnswer: q.type === 'multiple' ? [] : null
+      }));
+
+      // Muat kunci jawaban dari localStorage
+      try {
+        const savedKeys = JSON.parse(localStorage.getItem(STORAGE_KEYS.ANSWER_KEYS));
+        if (savedKeys && typeof savedKeys === 'object') {
+          state.questions.forEach(q => {
+            const val = savedKeys[q.id];
+            if (q.type === 'single' && ['A', 'B', 'C', 'D', 'E'].includes(val)) {
+              q.correctAnswer = val;
+            } else if (q.type === 'multiple' && Array.isArray(val)) {
+              const validArr = [...new Set(val.filter(v => ['A', 'B', 'C', 'D', 'E'].includes(v)))].sort();
+              q.correctAnswer = validArr.slice(0, 3);
+            }
+          });
+        }
+      } catch (e) {
+        console.error('Gagal memuat kunci jawaban:', e);
+      }
+
+      // Muat riwayat & metadata latihan
+      try {
+        const savedHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY));
+        if (Array.isArray(savedHistory)) state.history = savedHistory;
+
+        const savedAnswered = JSON.parse(localStorage.getItem(STORAGE_KEYS.ANSWERED_IDS));
+        if (Array.isArray(savedAnswered)) state.answeredIds = new Set(savedAnswered);
+
+        const savedWrong = JSON.parse(localStorage.getItem(STORAGE_KEYS.WRONG_IDS));
+        if (Array.isArray(savedWrong)) state.wrongIds = new Set(savedWrong);
+      } catch (e) {
+        console.error('Gagal memuat riwayat:', e);
+      }
+
+      updateHeaderStats();
+      render();
+    }
+
+    function saveAnswerKeysToStorage() {
+      const payload = {};
+      state.questions.forEach(q => {
+        payload[q.id] = q.correctAnswer;
+      });
+      localStorage.setItem(STORAGE_KEYS.ANSWER_KEYS, JSON.stringify(payload));
+      updateHeaderStats();
+    }
+
+    function saveHistoryToStorage() {
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+      localStorage.setItem(STORAGE_KEYS.ANSWERED_IDS, JSON.stringify([...state.answeredIds]));
+      localStorage.setItem(STORAGE_KEYS.WRONG_IDS, JSON.stringify([...state.wrongIds]));
+    }
+
+    // =========================================================================
+    // 3. HELPER FUNCTIONS
+    // =========================================================================
+    function isKeyComplete(q) {
+      if (q.type === 'single') {
+        return ['A', 'B', 'C', 'D', 'E'].includes(q.correctAnswer);
+      }
+      return Array.isArray(q.correctAnswer) && q.correctAnswer.length === 3;
+    }
+
+    function getFilledKeysCount() {
+      return state.questions.filter(isKeyComplete).length;
+    }
+
+    function formatKeyDisplay(q) {
+      if (q.type === 'single') {
+        return q.correctAnswer || '-';
+      }
+      if (!Array.isArray(q.correctAnswer) || q.correctAnswer.length === 0) return '-';
+      return [...q.correctAnswer].sort().join('');
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function showModal({ title, bodyHtml, actions }) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      const actionBox = document.getElementById('modalActions');
+      actionBox.innerHTML = '';
+      actions.forEach(act => {
+        const btn = document.createElement('button');
+        btn.className = `btn ${act.className || 'btn-secondary'}`;
+        btn.textContent = act.label;
+        btn.onclick = () => {
+          if (act.closeOnClick !== false) closeModal();
+          if (act.onClick) act.onClick();
+        };
+        actionBox.appendChild(btn);
+      });
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    }
+
+    function toggleSidebar(force) {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('sidebarOverlay');
+      const open = typeof force === 'boolean' ? force : !sb.classList.contains('open');
+      sb.classList.toggle('open', open);
+      ov.classList.toggle('open', open);
+    }
+
+    function updateHeaderStats() {
+      const filled = getFilledKeysCount();
+      const pct = Math.round((filled / 40) * 100);
+      document.getElementById('headerKeyCount').textContent = `${filled}/40`;
+      document.getElementById('headerKeyBar').style.width = `${pct}%`;
+      const badge = document.getElementById('navKeyBadge');
+      if (badge) badge.textContent = `${filled}/40`;
+    }
+
+    function navigateTo(view) {
+      if (state.currentView === 'quiz' && state.quizSession && view !== 'quiz' && view !== 'result') {
+        showModal({
+          title: 'Tinggalkan Sesi Latihan?',
+          bodyHtml: 'Sesi latihan sedang berlangsung. Jika berpindah halaman sekarang, progres latihan sesi ini akan dibatalkan.',
+          actions: [
+            { label: 'Lanjutkan Latihan', className: 'btn-secondary' },
+            {
+              label: 'Tinggalkan Sesi',
+              className: 'btn-danger',
+              onClick: () => {
+                stopQuizTimer();
+                state.quizSession = null;
+                state.currentView = view;
+                toggleSidebar(false);
+                render();
+              }
+            }
+          ]
+        });
+        return;
+      }
+
+      state.currentView = view;
+      toggleSidebar(false);
+      render();
+    }
+
+    function updateActiveNav() {
+      const navView = (state.currentView === 'quiz' || state.currentView === 'result') ? 'practice' : state.currentView;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === navView);
+      });
+
+      const titles = {
+        dashboard: ['ASAS Sejarah Tingkat Lanjut', 'Kelas XII Semester 1 • Dashboard Utama'],
+        keys: ['Mode Isi Kunci Jawaban', 'Tentukan kunci jawaban nomor 1–40 secara manual'],
+        import: ['Impor Kunci Jawaban (.txt)', 'Muat kunci jawaban otomatis dari berkas teks'],
+        practice: ['Mode Latihan Soal', 'Atur cakupan soal dan mulai simulasi pengerjaan'],
+        quiz: ['Sesi Latihan Berlangsung', 'Jawab pertanyaan dengan teliti sebelum menyelesaikan sesi'],
+        result: ['Hasil & Review Latihan', 'Evaluasi skor dan analisis jawaban Anda'],
+        history: ['Riwayat Latihan', 'Catatan perkembangan latihan yang tersimpan']
+      };
+
+      const [t, sub] = titles[state.currentView] || titles.dashboard;
+      document.getElementById('headerTitle').textContent = t;
+      document.getElementById('headerSubtitle').textContent = sub;
+    }
+
+    // =========================================================================
+    // 4. EXPORT KUNCI JAWABAN (.TXT)
+    // =========================================================================
+    function triggerExportKeys() {
+      const filled = getFilledKeysCount();
+      if (filled < 40) {
+        const missing = 40 - filled;
+        showModal({
+          title: 'Kunci Jawaban Belum Lengkap',
+          bodyHtml: `Saat ini baru <strong>${filled} dari 40</strong> soal yang memiliki kunci jawaban lengkap (${missing} soal masih kosong/belum 3 pilihan).<br><br>Apakah Anda ingin tetap mengunduh berkas dengan bagian kosong, atau kembali mengisi kunci jawaban terlebih dahulu?`,
+          actions: [
+            {
+              label: 'Kembali Mengisi Jawaban',
+              className: 'btn-secondary',
+              onClick: () => navigateTo('keys')
+            },
+            {
+              label: 'Tetap Unduh (.txt)',
+              className: 'btn-primary',
+              onClick: () => downloadKeysFile()
+            }
+          ]
+        });
+      } else {
+        downloadKeysFile();
+      }
+    }
+
+    function downloadKeysFile() {
+      const lines = [
+        'KUNCI JAWABAN',
+        'ASAS Sejarah Tingkat Lanjut XII Semester 1'
+      ];
+
+      state.questions.forEach(q => {
+        let ansStr = '';
+        if (q.type === 'single') {
+          ansStr = q.correctAnswer ? q.correctAnswer : '';
+        } else {
+          ansStr = Array.isArray(q.correctAnswer) && q.correctAnswer.length > 0
+            ? [...q.correctAnswer].sort().join('')
+            : '';
+        }
+        lines.push(`${q.id}. ${ansStr}`);
+      });
+
+      const content = lines.join('\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Kunci_Jawaban_ASAS_Sejarah_XII.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Berkas Kunci_Jawaban_ASAS_Sejarah_XII.txt berhasil diunduh.');
+    }
+
+    // =========================================================================
+    // 5. PARSER IMPOR KUNCI JAWABAN (.TXT)
+    // =========================================================================
+    function parseKeyFileText(rawText) {
+      const lines = rawText.split(/\r?\n/);
+      const parsedMap = new Map();
+      const duplicates = [];
+      const invalidLines = [];
+
+      lines.forEach((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) return;
+
+        // Lewati header umum
+        if (/^(kunci\s+jawaban|asas\s+sejarah)/i.test(line)) return;
+
+        // Cocokkan pola: "1. C", "1=C", "31. ABC", "31=ABC", "31. A, B, C", "31 A B C"
+        const match = line.match(/^(\d{1,2})\s*(?:[.=:\-)]\s*|\s+)(.*)$/);
+        if (!match) {
+          invalidLines.push({ lineNum: idx + 1, text: line, reason: 'Format baris tidak dikenali' });
+          return;
+        }
+
+        const qNum = parseInt(match[1], 10);
+        const rawAns = match[2].trim();
+
+        if (qNum < 1 || qNum > 40) {
+          invalidLines.push({ lineNum: idx + 1, text: line, reason: `Nomor soal ${qNum} di luar rentang 1–40` });
+          return;
+        }
+
+        if (parsedMap.has(qNum)) {
+          if (!duplicates.includes(qNum)) duplicates.push(qNum);
+        }
+
+        if (!rawAns) {
+          // Kosong setelah pemisah, dianggap belum diisi
+          return;
+        }
+
+        // Bersihkan koma/spasi untuk mengambil huruf jawaban
+        const cleaned = rawAns.toUpperCase().replace(/[\s,;]+/g, '');
+        if (!/^[A-E]+$/.test(cleaned)) {
+          invalidLines.push({ lineNum: idx + 1, text: line, reason: `Soal ${qNum}: mengandung karakter selain A–E (${rawAns})` });
+          return;
+        }
+
+        if (qNum <= 30) {
+          if (cleaned.length !== 1) {
+            invalidLines.push({ lineNum: idx + 1, text: line, reason: `Soal ${qNum} (Pilihan Tunggal) harus tepat 1 huruf, ditemukan "${rawAns}"` });
+            return;
+          }
+          parsedMap.set(qNum, cleaned);
+        } else {
+          const uniqueLetters = [...new Set(cleaned.split(''))].sort();
+          if (cleaned.length !== 3 || uniqueLetters.length !== 3) {
+            invalidLines.push({ lineNum: idx + 1, text: line, reason: `Soal ${qNum} (PG Kompleks) harus tepat 3 huruf berbeda, ditemukan "${rawAns}"` });
+            return;
+          }
+          parsedMap.set(qNum, uniqueLetters);
+        }
+      });
+
+      const missingNums = [];
+      for (let i = 1; i <= 40; i++) {
+        if (!parsedMap.has(i)) missingNums.push(i);
+      }
+
+      return {
+        parsedMap,
+        duplicates,
+        invalidLines,
+        missingNums,
+        validCount: parsedMap.size
+      };
+    }
+
+    function handleImportFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const text = e.target.result || '';
+        const result = parseKeyFileText(text);
+        state.importPreview = {
+          fileName: file.name,
+          ...result
+        };
+        render();
+      };
+      reader.onerror = function() {
+        showToast('Gagal membaca file teks.');
+      };
+      reader.readAsText(file);
+    }
+
+    function applyImportedKeys() {
+      const prev = state.importPreview;
+      if (!prev || prev.validCount === 0) return;
+
+      state.questions.forEach(q => {
+        if (prev.parsedMap.has(q.id)) {
+          q.correctAnswer = prev.parsedMap.get(q.id);
+        }
+      });
+
+      saveAnswerKeysToStorage();
+      const count = prev.validCount;
+      state.importPreview = null;
+      showToast(`Berhasil menerapkan ${count} kunci jawaban ke penyimpanan lokal.`);
+      render();
+    }
+
+    // =========================================================================
+    // 6. VIEW RENDERERS
+    // =========================================================================
+    function render() {
+      updateActiveNav();
+      const container = document.getElementById('appContent');
+
+      switch (state.currentView) {
+        case 'dashboard':
+          container.innerHTML = renderDashboard();
+          break;
+        case 'keys':
+          container.innerHTML = renderKeyEditor();
+          break;
+        case 'import':
+          container.innerHTML = renderImportView();
+          bindImportDropzone();
+          break;
+        case 'practice':
+          container.innerHTML = renderPracticeSetup();
+          break;
+        case 'quiz':
+          container.innerHTML = renderQuizSession();
+          break;
+        case 'result':
+          container.innerHTML = renderResultView();
+          break;
+        case 'history':
+          container.innerHTML = renderHistoryView();
+          break;
+      }
+    }
+
+    // --- 6A. DASHBOARD ---
+    function renderDashboard() {
+      const filledTotal = getFilledKeysCount();
+      const filledSingle = state.questions.filter(q => q.type === 'single' && isKeyComplete(q)).length;
+      const filledMultiple = state.questions.filter(q => q.type === 'multiple' && isKeyComplete(q)).length;
+      const pctKeys = Math.round((filledTotal / 40) * 100);
+
+      const totalSessions = state.history.length;
+      const avgScore = totalSessions > 0
+        ? Math.round(state.history.reduce((acc, h) => acc + h.score, 0) / totalSessions)
+        : 0;
+      const bestScore = totalSessions > 0
+        ? Math.max(...state.history.map(h => h.score))
+        : 0;
+
+      return `
+        <div class="card" style="margin-bottom:1.5rem; background: linear-gradient(135deg, rgba(30,41,59,0.82), rgba(17,24,39,0.88)); border-color: rgba(129,140,248,0.28);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="badge badge-accent" style="margin-bottom:0.55rem;">Kurikulum Merdeka • Persiapan ASAS</span>
+              <h1 style="font-size:1.55rem; font-weight:800; letter-spacing:-0.02em;">ASAS Sejarah Tingkat Lanjut</h1>
+              <p style="color:var(--text-secondary); font-size:0.95rem; margin-top:0.15rem;">Kelas XII Semester 1 • Bank Soal Mandiri & Simulasi Evaluasi</p>
+            </div>
+            <button class="btn btn-primary" onclick="navigateTo('practice')">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Mulai Latihan Sekarang
+            </button>
+          </div>
+
+          <div style="margin-top:1.35rem; padding-top:1.15rem; border-top:1px solid var(--border-subtle);">
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem;">
+              <span style="color:var(--text-secondary);">Progress Pengisian Kunci Jawaban</span>
+              <strong style="color:#c7d2fe;">${filledTotal} / 40 Soal (${pctKeys}%)</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pctKeys}%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <div class="stat-label">
+              <span>Total Soal Tersedia</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="stat-value">40</div>
+            <div class="stat-sub">30 Pilihan Tunggal & 10 PG Kompleks</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-label">
+              <span>Kunci Jawaban Terisi</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="stat-value" style="color:#6ee7b7;">${filledTotal}<span style="font-size:1rem; color:var(--text-muted); font-weight:600;">/40</span></div>
+            <div class="stat-sub">${40 - filledTotal === 0 ? 'Semua kunci siap digunakan' : `${40 - filledTotal} soal belum memiliki kunci`}</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-label">
+              <span>Pilihan Tunggal (1–30)</span>
+              <span class="badge badge-accent">1 Opsi</span>
+            </div>
+            <div class="stat-value">${filledSingle}<span style="font-size:1rem; color:var(--text-muted); font-weight:600;">/30</span></div>
+            <div class="stat-sub">Kunci terisi untuk nomor 1–30</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-label">
+              <span>PG Kompleks (31–40)</span>
+              <span class="badge badge-warning">3 Opsi</span>
+            </div>
+            <div class="stat-value">${filledMultiple}<span style="font-size:1rem; color:var(--text-muted); font-weight:600;">/10</span></div>
+            <div class="stat-sub">Kunci terisi tepat 3 pilihan</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <h3 style="font-size:1rem; font-weight:700;">Progress Latihan Anda</h3>
+              <p style="font-size:0.83rem; color:var(--text-secondary);">Ringkasan performa dari riwayat sesi latihan yang pernah dikerjakan</p>
+            </div>
+            <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+              <div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">Sesi Selesai</div>
+                <div style="font-size:1.25rem; font-weight:700;">${totalSessions}x</div>
+              </div>
+              <div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">Rata-rata Nilai</div>
+                <div style="font-size:1.25rem; font-weight:700; color:#a5b4fc;">${avgScore}</div>
+              </div>
+              <div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">Nilai Tertinggi</div>
+                <div style="font-size:1.25rem; font-weight:700; color:#6ee7b7;">${bestScore}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size:0.95rem; font-weight:700; color:var(--text-secondary); margin-bottom:0.2rem;">Menu Aksi Cepat</h3>
+        <div class="action-grid">
+          <button class="card card-hover action-card" onclick="navigateTo('keys')">
+            <div class="action-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </div>
+            <div>
+              <h4 style="font-size:0.98rem; font-weight:700; color:var(--text-primary);">1. Isi Kunci Jawaban</h4>
+              <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:0.25rem;">Tentukan kunci jawaban secara manual langsung pada tampilan 40 soal.</p>
+            </div>
+          </button>
+
+          <button class="card card-hover action-card" onclick="navigateTo('import')">
+            <div class="action-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div>
+              <h4 style="font-size:0.98rem; font-weight:700; color:var(--text-primary);">2. Impor Kunci Jawaban</h4>
+              <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:0.25rem;">Unggah file .txt untuk mengisi kunci jawaban 1–40 secara otomatis.</p>
+            </div>
+          </button>
+
+          <button class="card card-hover action-card" onclick="navigateTo('practice')">
+            <div class="action-icon" style="background:rgba(16,185,129,0.16); border-color:rgba(16,185,129,0.35); color:#6ee7b7;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div>
+              <h4 style="font-size:0.98rem; font-weight:700; color:var(--text-primary);">3. Mode Latihan</h4>
+              <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:0.25rem;">Kerjakan soal dengan fitur acak urutan, filter topik, dan penilaian otomatis.</p>
+            </div>
+          </button>
+
+          <button class="card card-hover action-card" onclick="triggerExportKeys()">
+            <div class="action-icon" style="background:rgba(139,92,246,0.16); border-color:rgba(139,92,246,0.35); color:#ddd6fe;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <div>
+              <h4 style="font-size:0.98rem; font-weight:700; color:var(--text-primary);">4. Ekspor Kunci Jawaban</h4>
+              <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:0.25rem;">Unduh cadangan kunci jawaban dalam format .txt yang siap diimpor ulang.</p>
+            </div>
+          </button>
+        </div>
+      `;
+    }
+
+    // --- 6B. MODE ISI KUNCI JAWABAN MANUAL ---
+    function selectManualKeyOption(qId, optKey) {
+      const q = state.questions.find(item => item.id === qId);
+      if (!q) return;
+
+      if (q.type === 'single') {
+        q.correctAnswer = q.correctAnswer === optKey ? null : optKey;
+      } else {
+        let current = Array.isArray(q.correctAnswer) ? [...q.correctAnswer] : [];
+        if (current.includes(optKey)) {
+          current = current.filter(k => k !== optKey);
+        } else {
+          if (current.length >= 3) {
+            showToast('Soal PG Kompleks maksimal memilih 3 jawaban. Batalkan salah satu opsi terlebih dahulu.');
+            return;
+          }
+          current.push(optKey);
+        }
+        q.correctAnswer = current.sort();
+      }
+
+      saveAnswerKeysToStorage();
+      render();
+    }
+
+    function confirmResetAllKeys() {
+      showModal({
+        title: 'Hapus Semua Kunci Jawaban?',
+        bodyHtml: 'Tindakan ini akan mengosongkan seluruh kunci jawaban nomor 1 sampai 40 yang tersimpan di browser. Apakah Anda yakin ingin melanjutkan?',
+        actions: [
+          { label: 'Batal', className: 'btn-secondary' },
+          {
+            label: 'Ya, Hapus Semua',
+            className: 'btn-danger',
+            onClick: () => {
+              state.questions.forEach(q => {
+                q.correctAnswer = q.type === 'multiple' ? [] : null;
+              });
+              saveAnswerKeysToStorage();
+              showToast('Semua kunci jawaban telah dihapus.');
+              render();
+            }
+          }
+        ]
+      });
+    }
+
+    function renderKeyEditor() {
+      const q = state.questions[state.keyEditorIndex];
+      const isMultiple = q.type === 'multiple';
+      const selectedArr = isMultiple ? (q.correctAnswer || []) : (q.correctAnswer ? [q.correctAnswer] : []);
+      const filledTotal = getFilledKeysCount();
+
+      const filteredIndices = state.questions
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => !state.keyFilterUnfilled || !isKeyComplete(item));
+
+      return `
+        <div class="workspace-grid">
+          <!-- Area Soal Utama -->
+          <div class="card">
+            <div class="question-header">
+              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                <span class="badge badge-accent" style="font-size:0.84rem;">Soal Nomor ${q.id}</span>
+                <span class="badge ${isMultiple ? 'badge-warning' : 'badge-success'}">
+                  ${isMultiple ? 'Pilihan Ganda Kompleks (Pilih 3)' : 'Pilihan Tunggal (Pilih 1)'}
+                </span>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.6rem;">
+                ${isMultiple ? `
+                  <span class="badge ${selectedArr.length === 3 ? 'badge-success' : 'badge-warning'}">
+                    Terpilih: ${selectedArr.length}/3
+                  </span>
+                ` : `
+                  <span class="badge ${selectedArr.length === 1 ? 'badge-success' : 'badge-warning'}">
+                    ${selectedArr.length === 1 ? `Kunci: ${selectedArr[0]}` : 'Belum dipilih'}
+                  </span>
+                `}
+              </div>
+            </div>
+
+            ${isMultiple && selectedArr.length > 0 && selectedArr.length < 3 ? `
+              <div style="margin-bottom:1rem; padding:0.7rem 0.95rem; border-radius:var(--radius-sm); background:var(--warning-bg); border:1px solid rgba(245,158,11,0.35); color:#fcd34d; font-size:0.83rem;">
+                ⚠️ Soal nomor ${q.id} membutuhkan <strong>tepat 3 jawaban</strong>. Silakan pilih ${3 - selectedArr.length} opsi lagi agar kunci dianggap lengkap.
+              </div>
+            ` : ''}
+
+            <div class="question-text">${q.id}. ${q.question}</div>
+
+            <div class="options-list">
+              ${['A', 'B', 'C', 'D', 'E'].map(optKey => {
+                const isSelected = selectedArr.includes(optKey);
+                return `
+                  <button type="button" class="option-item ${isSelected ? 'selected' : ''}" onclick="selectManualKeyOption(${q.id}, '${optKey}')">
+                    <span class="option-key">${optKey}</span>
+                    <span style="flex:1; padding-top:0.15rem;">${q.options[optKey]}</span>
+                    ${isSelected ? '<span style="color:#a5b4fc; font-weight:700; font-size:0.82rem;">✓ Kunci</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:1.5rem; padding-top:1.1rem; border-top:1px solid var(--border-subtle);">
+              <button class="btn btn-secondary" ${state.keyEditorIndex === 0 ? 'disabled' : ''} onclick="state.keyEditorIndex--; render();">
+                ← Sebelumnya
+              </button>
+
+              <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+                <button class="btn btn-success" onclick="saveAnswerKeysToStorage(); showToast('Kunci jawaban tersimpan di browser.');">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  Simpan
+                </button>
+                <button class="btn btn-primary" ${state.keyEditorIndex === 39 ? 'disabled' : ''} onclick="state.keyEditorIndex++; render();">
+                  Berikutnya →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Navigasi Nomor -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+              <h4 style="font-size:0.92rem; font-weight:700;">Navigasi Nomor</h4>
+              <span style="font-size:0.8rem; color:var(--text-secondary);">${filledTotal}/40 Terisi</span>
+            </div>
+
+            <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.81rem; color:var(--text-secondary); cursor:pointer; margin-bottom:0.65rem; user-select:none;">
+              <input type="checkbox" ${state.keyFilterUnfilled ? 'checked' : ''} onchange="state.keyFilterUnfilled = this.checked; render();" style="accent-color:var(--accent); width:15px; height:15px;" />
+              Tampilkan hanya yang belum diisi (${40 - filledTotal})
+            </label>
+
+            ${filteredIndices.length === 0 ? `
+              <div style="padding:1rem; text-align:center; font-size:0.82rem; color:#6ee7b7; background:var(--success-bg); border-radius:var(--radius-sm);">
+                🎉 Semua 40 soal sudah memiliki kunci jawaban!
+              </div>
+            ` : `
+              <div class="num-grid">
+                ${filteredIndices.map(({ item, idx }) => {
+                  const complete = isKeyComplete(item);
+                  const current = idx === state.keyEditorIndex;
+                  return `
+                    <button
+                      type="button"
+                      class="num-btn ${complete ? 'filled' : ''} ${current ? 'current' : ''}"
+                      onclick="state.keyEditorIndex = ${idx}; render();"
+                      title="Soal ${item.id} (${complete ? 'Terisi: ' + formatKeyDisplay(item) : 'Belum diisi'})"
+                    >
+                      ${item.id}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `}
+
+            <div style="display:flex; gap:0.85rem; flex-wrap:wrap; font-size:0.74rem; color:var(--text-secondary); margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
+              <span style="display:flex; align-items:center; gap:0.35rem;"><i style="width:10px;height:10px;border-radius:3px;background:rgba(30,41,59,0.8);border:1px solid var(--border-subtle);display:inline-block;"></i> Belum diisi</span>
+              <span style="display:flex; align-items:center; gap:0.35rem;"><i style="width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block;"></i> Sudah diisi</span>
+              <span style="display:flex; align-items:center; gap:0.35rem;"><i style="width:10px;height:10px;border-radius:3px;border:2px solid #fff;display:inline-block;"></i> Dibuka</span>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:1.15rem;">
+              <button class="btn btn-secondary btn-sm" onclick="triggerExportKeys()">
+                Unduh Kunci (.txt)
+              </button>
+              <button class="btn btn-danger btn-sm" onclick="confirmResetAllKeys()">
+                Hapus Semua Kunci
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 6C. MODE IMPOR KUNCI JAWABAN ---
+    function bindImportDropzone() {
+      const dz = document.getElementById('importDropzone');
+      if (!dz) return;
+      dz.addEventListener('dragover', e => {
+        e.preventDefault();
+        dz.classList.add('dragover');
+      });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', e => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleImportFile(e.dataTransfer.files[0]);
+        }
+      });
+    }
+
+    function renderImportView() {
+      const prev = state.importPreview;
+
+      return `
+        <div class="card" style="margin-bottom:1.35rem;">
+          <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:0.35rem;">Unggah Berkas Kunci Jawaban (.txt)</h3>
+          <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:1.2rem;">
+            Sistem mendukung format <code>1. C</code>, <code>1=C</code>, <code>31. ABC</code>, <code>31=ABC</code>, maupun <code>31. A, B, C</code> (tidak peka huruf besar/kecil).
+          </p>
+
+          <input type="file" id="txtFileInput" accept=".txt,text/plain" style="display:none;" onchange="handleImportFile(this.files[0]); this.value='';" />
+          <div id="importDropzone" class="dropzone" onclick="document.getElementById('txtFileInput').click()">
+            <div style="width:48px; height:48px; border-radius:14px; background:rgba(99,102,241,0.18); color:#a5b4fc; display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.75rem;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div style="font-weight:600; font-size:0.96rem; margin-bottom:0.25rem;">Klik untuk memilih file .txt atau seret file ke area ini</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">Hanya membaca file teks lokal di browser Anda</div>
+          </div>
+
+          <div style="margin-top:1.15rem; padding:0.95rem 1.1rem; border-radius:var(--radius-md); background:rgba(15,23,42,0.55); border:1px solid var(--border-subtle); font-size:0.81rem; color:var(--text-secondary);">
+            <strong style="color:var(--text-primary); display:block; margin-bottom:0.35rem;">Contoh Format yang Didukung:</strong>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:0.75rem; font-family:monospace;">
+              <div>1. C<br>2. A<br>31. ABC<br>32. CDE</div>
+              <div>1=C<br>2=A<br>31=ABC<br>32=CDE</div>
+              <div>1. C<br>2. A<br>31. A, B, C<br>32. C, D, E</div>
+            </div>
+          </div>
+        </div>
+
+        ${prev ? `
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem; padding-bottom:0.9rem; border-bottom:1px solid var(--border-subtle);">
+              <div>
+                <h4 style="font-size:1rem; font-weight:700;">Preview Hasil Parsing: ${prev.fileName}</h4>
+                <p style="font-size:0.82rem; color:var(--text-secondary);">Periksa ringkasan di bawah ini sebelum menerapkan ke kunci jawaban tersimpan.</p>
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <button class="btn btn-secondary btn-sm" onclick="state.importPreview = null; render();">Batal</button>
+                <button class="btn btn-primary btn-sm" ${prev.validCount === 0 ? 'disabled' : ''} onclick="applyImportedKeys()">
+                  Terapkan Impor (${prev.validCount} Soal)
+                </button>
+              </div>
+            </div>
+
+            <div class="stats-grid" style="margin-bottom:1.1rem;">
+              <div class="card" style="padding:0.95rem; background:var(--success-bg); border-color:rgba(16,185,129,0.3);">
+                <div style="font-size:0.78rem; color:#6ee7b7;">Berhasil Diparsing</div>
+                <div style="font-size:1.45rem; font-weight:800; color:#fff;">${prev.validCount} Soal</div>
+              </div>
+              <div class="card" style="padding:0.95rem; background:var(--danger-bg); border-color:rgba(239,68,68,0.3);">
+                <div style="font-size:0.78rem; color:#fca5a5;">Baris Format Salah</div>
+                <div style="font-size:1.45rem; font-weight:800; color:#fff;">${prev.invalidLines.length} Baris</div>
+              </div>
+              <div class="card" style="padding:0.95rem; background:var(--warning-bg); border-color:rgba(245,158,11,0.3);">
+                <div style="font-size:0.78rem; color:#fcd34d;">Nomor Belum Terisi</div>
+                <div style="font-size:1.45rem; font-weight:800; color:#fff;">${prev.missingNums.length} Soal</div>
+              </div>
+            </div>
+
+            ${prev.duplicates.length > 0 ? `
+              <div style="margin-bottom:0.85rem; padding:0.75rem 0.95rem; border-radius:var(--radius-sm); background:var(--warning-bg); border:1px solid rgba(245,158,11,0.35); font-size:0.83rem; color:#fcd34d;">
+                ⚠️ <strong>Peringatan Duplikat:</strong> Nomor soal berikut muncul lebih dari satu kali (menggunakan kemunculan valid terakhir): <strong>${prev.duplicates.join(', ')}</strong>
+              </div>
+            ` : ''}
+
+            ${prev.invalidLines.length > 0 ? `
+              <div style="margin-bottom:0.85rem; padding:0.85rem 0.95rem; border-radius:var(--radius-sm); background:var(--danger-bg); border:1px solid rgba(239,68,68,0.35); font-size:0.82rem; color:#fca5a5;">
+                <strong style="display:block; margin-bottom:0.35rem;">❌ Detail Baris Tidak Valid:</strong>
+                <ul style="padding-left:1.2rem; display:flex; flex-direction:column; gap:0.2rem;">
+                  ${prev.invalidLines.map(err => `<li>Baris ${err.lineNum} (<code>${err.text}</code>): ${err.reason}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
+            ${prev.missingNums.length > 0 ? `
+              <div style="margin-bottom:1rem; padding:0.75rem 0.95rem; border-radius:var(--radius-sm); background:rgba(100,116,139,0.14); border:1px solid var(--border-subtle); font-size:0.82rem; color:var(--text-secondary);">
+                ℹ️ <strong>Nomor Belum Memiliki Jawaban di File:</strong> ${prev.missingNums.join(', ')}
+              </div>
+            ` : ''}
+
+            <h5 style="font-size:0.85rem; font-weight:700; margin-bottom:0.6rem; color:var(--text-secondary);">Preview Kunci Jawaban Terbaca (1–40):</h5>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:0.45rem;">
+              ${state.questions.map(q => {
+                const hasVal = prev.parsedMap.has(q.id);
+                const val = hasVal
+                  ? (Array.isArray(prev.parsedMap.get(q.id)) ? prev.parsedMap.get(q.id).join('') : prev.parsedMap.get(q.id))
+                  : '-';
+                return `
+                  <div style="padding:0.45rem 0.6rem; border-radius:8px; border:1px solid ${hasVal ? 'rgba(99,102,241,0.45)' : 'var(--border-subtle)'}; background:${hasVal ? 'rgba(99,102,241,0.14)' : 'rgba(15,23,42,0.4)'}; font-size:0.8rem; display:flex; justify-content:space-between;">
+                    <span style="color:var(--text-secondary);">${q.id}.</span>
+                    <strong style="color:${hasVal ? '#fff' : 'var(--text-muted)'};">${val}</strong>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    // --- 6D. PENGATURAN LATIHAN ---
+    function renderPracticeSetup() {
+      const filledTotal = getFilledKeysCount();
+      const unansweredQuestions = state.questions.filter(q => !state.answeredIds.has(q.id));
+      const wrongQuestions = state.questions.filter(q => state.wrongIds.has(q.id));
+
+      const modes = [
+        {
+          id: 'all',
+          title: 'Semua 40 Soal (Nomor 1–40)',
+          desc: 'Simulasi lengkap pilihan tunggal dan pilihan ganda kompleks.',
+          count: 40,
+          disabled: false
+        },
+        {
+          id: 'single',
+          title: 'Khusus Pilihan Tunggal (Nomor 1–30)',
+          desc: 'Fokus latihan 30 soal pilihan ganda biasa (1 jawaban benar).',
+          count: 30,
+          disabled: false
+        },
+        {
+          id: 'multiple',
+          title: 'Khusus Pilihan Ganda Kompleks (Nomor 31–40)',
+          desc: 'Fokus latihan 10 soal pilihan ganda kompleks (3 jawaban benar).',
+          count: 10,
+          disabled: false
+        },
+        {
+          id: 'unanswered',
+          title: 'Soal yang Belum Pernah Dijawab',
+          desc: 'Mengerjakan butir soal yang belum pernah Anda jawab pada sesi sebelumnya.',
+          count: unansweredQuestions.length,
+          disabled: unansweredQuestions.length === 0
+        },
+        {
+          id: 'wrong',
+          title: 'Soal yang Sebelumnya Salah',
+          desc: 'Mengulang khusus soal-soal yang pernah salah pada riwayat latihan.',
+          count: wrongQuestions.length,
+          disabled: wrongQuestions.length === 0
+        }
+      ];
+
+      if (modes.find(m => m.id === state.quizConfig.mode)?.disabled) {
+        state.quizConfig.mode = 'all';
+      }
+
+      return `
+        <div style="max-width:780px; margin:0 auto;">
+          ${filledTotal === 0 ? `
+            <div style="margin-bottom:1.25rem; padding:0.95rem 1.1rem; border-radius:var(--radius-md); background:var(--warning-bg); border:1px solid rgba(245,158,11,0.4); color:#fcd34d; font-size:0.86rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+              <span>⚠️ <strong>Perhatian:</strong> Anda belum mengisi kunci jawaban satu pun. Skor akhir tidak dapat dikoreksi sebelum kunci jawaban diisi.</span>
+              <button class="btn btn-secondary btn-sm" onclick="navigateTo('keys')">Isi Kunci Sekarang</button>
+            </div>
+          ` : filledTotal < 40 ? `
+            <div style="margin-bottom:1.25rem; padding:0.85rem 1.05rem; border-radius:var(--radius-md); background:rgba(99,102,241,0.14); border:1px solid rgba(99,102,241,0.35); color:#c7d2fe; font-size:0.84rem;">
+              ℹ️ Kunci jawaban terisi <strong>${filledTotal}/40</strong> soal. Soal tanpa kunci jawaban tetap bisa dikerjakan namun akan dianggap tidak memiliki kunci pembanding saat penilaian.
+            </div>
+          ` : ''}
+
+          <div class="card" style="margin-bottom:1.25rem;">
+            <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:0.3rem;">1. Pilih Cakupan Soal Latihan</h3>
+            <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:1rem;">Pilih kelompok soal yang ingin Anda latih pada sesi ini.</p>
+
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              ${modes.map(m => {
+                const selected = state.quizConfig.mode === m.id;
+                return `
+                  <div
+                    class="mode-option ${selected ? 'selected' : ''} ${m.disabled ? 'disabled' : ''}"
+                    onclick="${m.disabled ? '' : `state.quizConfig.mode = '${m.id}'; render();`}"
+                  >
+                    <input type="radio" name="quizMode" ${selected ? 'checked' : ''} ${m.disabled ? 'disabled' : ''} style="accent-color:var(--accent); width:17px; height:17px;" />
+                    <div style="flex:1;">
+                      <div style="font-weight:600; font-size:0.92rem; color:var(--text-primary);">${m.title}</div>
+                      <div style="font-size:0.8rem; color:var(--text-secondary);">${m.desc}</div>
+                    </div>
+                    <span class="badge ${m.disabled ? '' : 'badge-accent'}">${m.count} Soal</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:1.35rem;">
+            <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:0.3rem;">2. Pengaturan Tambahan</h3>
+            <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:1rem;">Sesuaikan pengalaman simulasi ujian Anda.</p>
+
+            <div style="display:flex; flex-direction:column; gap:0.75rem;">
+              <div class="switch-row">
+                <div>
+                  <div style="font-weight:600; font-size:0.92rem;">🔀 Acak Urutan Soal</div>
+                  <div style="font-size:0.8rem; color:var(--text-secondary);">Mengacak urutan kemunculan soal tanpa mengubah nomor soal aslinya (opsi A–E tetap berurutan).</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" ${state.quizConfig.shuffle ? 'checked' : ''} onchange="state.quizConfig.shuffle = this.checked; render();" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="switch-row">
+                <div>
+                  <div style="font-weight:600; font-size:0.92rem;">⏱️ Aktifkan Timer Pengerjaan (Opsional)</div>
+                  <div style="font-size:0.8rem; color:var(--text-secondary);">Menampilkan penghitung waktu berjalan untuk mengukur durasi latihan Anda.</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" ${state.quizConfig.useTimer ? 'checked' : ''} onchange="state.quizConfig.useTimer = this.checked; render();" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.75rem;">
+            <button class="btn btn-secondary" onclick="navigateTo('dashboard')">Kembali</button>
+            <button class="btn btn-primary" onclick="startQuizSession()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Mulai Latihan
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 6E. SESI LATIHAN ---
+    function startQuizSession(customIds = null) {
+      let pool = [];
+      let modeLabel = '';
+
+      if (Array.isArray(customIds) && customIds.length > 0) {
+        pool = state.questions.filter(q => customIds.includes(q.id));
+        modeLabel = 'Latihan Ulang Soal Salah';
+      } else {
+        switch (state.quizConfig.mode) {
+          case 'single':
+            pool = state.questions.filter(q => q.type === 'single');
+            modeLabel = 'Pilihan Tunggal (1–30)';
+            break;
+          case 'multiple':
+            pool = state.questions.filter(q => q.type === 'multiple');
+            modeLabel = 'PG Kompleks (31–40)';
+            break;
+          case 'unanswered':
+            pool = state.questions.filter(q => !state.answeredIds.has(q.id));
+            modeLabel = 'Soal Belum Pernah Dijawab';
+            break;
+          case 'wrong':
+            pool = state.questions.filter(q => state.wrongIds.has(q.id));
+            modeLabel = 'Soal Sebelumnya Salah';
+            break;
+          default:
+            pool = [...state.questions];
+            modeLabel = 'Semua Soal (1–40)';
+        }
+      }
+
+      if (pool.length === 0) {
+        showToast('Tidak ada soal yang tersedia untuk mode ini.');
+        return;
+      }
+
+      // Acak urutan soal jika aktif (Fisher-Yates Shuffle)
+      const orderedQuestions = [...pool];
+      if (state.quizConfig.shuffle) {
+        for (let i = orderedQuestions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [orderedQuestions[i], orderedQuestions[j]] = [orderedQuestions[j], orderedQuestions[i]];
+        }
+      }
+
+      const userAnswers = {};
+      orderedQuestions.forEach(q => {
+        userAnswers[q.id] = q.type === 'multiple' ? [] : null;
+      });
+
+      stopQuizTimer();
+      state.quizSession = {
+        questions: orderedQuestions,
+        currentIndex: 0,
+        userAnswers,
+        flaggedIds: new Set(),
+        modeLabel,
+        shuffled: state.quizConfig.shuffle,
+        useTimer: state.quizConfig.useTimer,
+        elapsedSeconds: 0
+      };
+
+      if (state.quizConfig.useTimer) {
+        state.timerInterval = setInterval(() => {
+          if (state.quizSession) {
+            state.quizSession.elapsedSeconds++;
+            const el = document.getElementById('quizTimerDisplay');
+            if (el) el.textContent = formatDuration(state.quizSession.elapsedSeconds);
+          }
+        }, 1000);
+      }
+
+      state.currentView = 'quiz';
+      render();
+    }
+
+    function stopQuizTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function selectQuizOption(qId, optKey) {
+      const sess = state.quizSession;
+      if (!sess) return;
+      const q = sess.questions.find(item => item.id === qId);
+      if (!q) return;
+
+      if (q.type === 'single') {
+        sess.userAnswers[qId] = sess.userAnswers[qId] === optKey ? null : optKey;
+      } else {
+        let current = [...(sess.userAnswers[qId] || [])];
+        if (current.includes(optKey)) {
+          current = current.filter(k => k !== optKey);
+        } else {
+          if (current.length >= 3) {
+            showToast('Maksimal 3 pilihan jawaban untuk soal pilihan ganda kompleks.');
+            return;
+          }
+          current.push(optKey);
+        }
+        sess.userAnswers[qId] = current.sort();
+      }
+
+      render();
+    }
+
+    function toggleFlagQuestion(qId) {
+      const sess = state.quizSession;
+      if (!sess) return;
+      if (sess.flaggedIds.has(qId)) {
+        sess.flaggedIds.delete(qId);
+      } else {
+        sess.flaggedIds.add(qId);
+      }
+      render();
+    }
+
+    function isQuizQuestionAnswered(sess, q) {
+      const ans = sess.userAnswers[q.id];
+      if (q.type === 'single') return ['A', 'B', 'C', 'D', 'E'].includes(ans);
+      return Array.isArray(ans) && ans.length > 0;
+    }
+
+    function confirmFinishQuiz() {
+      const sess = state.quizSession;
+      if (!sess) return;
+
+      const unansweredCount = sess.questions.filter(q => !isQuizQuestionAnswered(sess, q)).length;
+      const incompleteComplex = sess.questions.filter(q => q.type === 'multiple' && sess.userAnswers[q.id].length > 0 && sess.userAnswers[q.id].length < 3).length;
+
+      let warningHtml = 'Apakah Anda yakin ingin mengakhiri dan mengumpulkan sesi latihan ini?';
+      if (unansweredCount > 0 || incompleteComplex > 0) {
+        warningHtml = `
+          <div style="padding:0.85rem; border-radius:var(--radius-sm); background:var(--warning-bg); border:1px solid rgba(245,158,11,0.35); color:#fcd34d; margin-bottom:0.85rem;">
+            ${unansweredCount > 0 ? `<div>⚠️ Masih terdapat <strong>${unansweredCount} soal</strong> yang belum dijawab.</div>` : ''}
+            ${incompleteComplex > 0 ? `<div style="margin-top:0.3rem;">⚠️ Terdapat <strong>${incompleteComplex} soal PG Kompleks</strong> yang belum memilih 3 opsi.</div>` : ''}
+          </div>
+          Anda dapat kembali untuk melengkapi jawaban atau tetap menyelesaikan latihan sekarang.
+        `;
+      }
+
+      showModal({
+        title: 'Selesaikan Latihan?',
+        bodyHtml: warningHtml,
+        actions: [
+          { label: 'Kembali Mengerjakan', className: 'btn-secondary' },
+          {
+            label: 'Selesaikan & Lihat Nilai',
+            className: 'btn-primary',
+            onClick: () => finalizeQuizSession()
+          }
+        ]
+      });
+    }
+
+    function finalizeQuizSession() {
+      const sess = state.quizSession;
+      if (!sess) return;
+      stopQuizTimer();
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let emptyCount = 0;
+
+      const details = sess.questions.map(q => {
+        const userAns = sess.userAnswers[q.id];
+        const keyAns = q.correctAnswer;
+
+        let isEmpty = false;
+        let isCorrect = false;
+
+        if (q.type === 'single') {
+          isEmpty = !userAns;
+          if (!isEmpty) {
+            state.answeredIds.add(q.id);
+            isCorrect = Boolean(keyAns && userAns === keyAns);
+          }
+        } else {
+          isEmpty = !Array.isArray(userAns) || userAns.length === 0;
+          if (!isEmpty) {
+            state.answeredIds.add(q.id);
+            const uSorted = [...userAns].sort().join('');
+            const kSorted = Array.isArray(keyAns) && keyAns.length === 3 ? [...keyAns].sort().join('') : '';
+            isCorrect = Boolean(kSorted && uSorted === kSorted);
+          }
+        }
+
+        let status = 'empty';
+        if (isEmpty) {
+          emptyCount++;
+          status = 'empty';
+        } else if (isCorrect) {
+          correctCount++;
+          status = 'correct';
+          state.wrongIds.delete(q.id);
+        } else {
+          wrongCount++;
+          status = 'wrong';
+          state.wrongIds.add(q.id);
+        }
+
+        return {
+          question: q,
+          userAnswer: q.type === 'single' ? (userAns || '-') : (userAns.length > 0 ? userAns.join('') : '-'),
+          correctAnswer: formatKeyDisplay(q),
+          status
+        };
+      });
+
+      const total = sess.questions.length;
+      const score = Math.round((correctCount / total) * 100);
+      const accuracy = total > 0 ? ((correctCount / total) * 100).toFixed(1) : '0.0';
+
+      const resultObj = {
+        date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
+        modeLabel: sess.modeLabel,
+        total,
+        correctCount,
+        wrongCount,
+        emptyCount,
+        score,
+        accuracy,
+        shuffled: sess.shuffled,
+        useTimer: sess.useTimer,
+        duration: sess.elapsedSeconds,
+        details
+      };
+
+      state.history.unshift({
+        id: Date.now(),
+        date: resultObj.date,
+        modeLabel: resultObj.modeLabel,
+        total: resultObj.total,
+        score: resultObj.score,
+        correctCount: resultObj.correctCount,
+        wrongCount: resultObj.wrongCount,
+        emptyCount: resultObj.emptyCount,
+        shuffled: resultObj.shuffled
+      });
+
+      saveHistoryToStorage();
+      state.lastResult = resultObj;
+      state.quizSession = null;
+      state.currentView = 'result';
+      render();
+    }
+
+    function renderQuizSession() {
+      const sess = state.quizSession;
+      if (!sess) return renderPracticeSetup();
+
+      const q = sess.questions[sess.currentIndex];
+      const isMultiple = q.type === 'multiple';
+      const userVal = sess.userAnswers[q.id];
+      const selectedArr = isMultiple ? (userVal || []) : (userVal ? [userVal] : []);
+      const answeredCount = sess.questions.filter(item => isQuizQuestionAnswered(sess, item)).length;
+      const pct = Math.round((answeredCount / sess.questions.length) * 100);
+      const isFlagged = sess.flaggedIds.has(q.id);
+
+      return `
+        <div class="card" style="padding:0.9rem 1.25rem; margin-bottom:1.25rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.85rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <span class="badge badge-accent">Sesi: ${sess.currentIndex + 1} dari ${sess.questions.length}</span>
+            <span style="font-size:0.84rem; color:var(--text-secondary);">Terjawab: <strong style="color:#fff;">${answeredCount}/${sess.questions.length}</strong> (${pct}%)</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:0.85rem;">
+            ${sess.useTimer ? `
+              <div style="display:flex; align-items:center; gap:0.4rem; padding:0.35rem 0.75rem; border-radius:99px; background:rgba(30,41,59,0.8); border:1px solid var(--border-subtle); font-size:0.84rem; font-weight:600;">
+                ⏱️ <span id="quizTimerDisplay">${formatDuration(sess.elapsedSeconds)}</span>
+              </div>
+            ` : ''}
+            <button class="btn btn-primary btn-sm" onclick="confirmFinishQuiz()">Selesaikan Latihan</button>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Area Pertanyaan -->
+          <div class="card">
+            <div class="question-header">
+              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                <span class="badge badge-accent" style="font-size:0.85rem;">Soal #${q.id}</span>
+                <span class="badge ${isMultiple ? 'badge-warning' : 'badge-success'}">
+                  ${isMultiple ? 'Pilihan Ganda Kompleks (Pilih maks. 3)' : 'Pilihan Tunggal'}
+                </span>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:0.55rem;">
+                ${isMultiple ? `
+                  <span class="badge ${selectedArr.length === 3 ? 'badge-success' : 'badge-warning'}">
+                    Dipilih: ${selectedArr.length}/3
+                  </span>
+                ` : ''}
+                <button
+                  type="button"
+                  class="btn btn-sm ${isFlagged ? 'btn-danger' : 'btn-secondary'}"
+                  onclick="toggleFlagQuestion(${q.id})"
+                >
+                  🚩 ${isFlagged ? 'Ditandai' : 'Tandai Ragu'}
+                </button>
+              </div>
+            </div>
+
+            <div class="question-text">${q.id}. ${q.question}</div>
+
+            <div class="options-list">
+              ${['A', 'B', 'C', 'D', 'E'].map(optKey => {
+                const isSelected = selectedArr.includes(optKey);
+                return `
+                  <button type="button" class="option-item ${isSelected ? 'selected' : ''}" onclick="selectQuizOption(${q.id}, '${optKey}')">
+                    <span class="option-key">${optKey}</span>
+                    <span style="flex:1; padding-top:0.15rem;">${q.options[optKey]}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:1.5rem; padding-top:1.1rem; border-top:1px solid var(--border-subtle);">
+              <button class="btn btn-secondary" ${sess.currentIndex === 0 ? 'disabled' : ''} onclick="state.quizSession.currentIndex--; render();">
+                ← Sebelumnya
+              </button>
+
+              ${sess.currentIndex === sess.questions.length - 1 ? `
+                <button class="btn btn-primary" onclick="confirmFinishQuiz()">
+                  Selesaikan Latihan ✓
+                </button>
+              ` : `
+                <button class="btn btn-primary" onclick="state.quizSession.currentIndex++; render();">
+                  Berikutnya →
+                </button>
+              `}
+            </div>
+          </div>
+
+          <!-- Navigasi Nomor Sesi -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+              <h4 style="font-size:0.92rem; font-weight:700;">Navigasi Soal</h4>
+              <span style="font-size:0.78rem; color:var(--text-secondary);">${sess.shuffled ? '🔀 Acak' : 'Urut'}</span>
+            </div>
+            <p style="font-size:0.76rem; color:var(--text-muted);">Angka pada kotak menunjukkan nomor asli soal.</p>
+
+            <div class="num-grid">
+              ${sess.questions.map((item, idx) => {
+                const answered = isQuizQuestionAnswered(sess, item);
+                const flagged = sess.flaggedIds.has(item.id);
+                const current = idx === sess.currentIndex;
+                return `
+                  <button
+                    type="button"
+                    class="num-btn ${answered ? 'filled' : ''} ${flagged ? 'flagged' : ''} ${current ? 'current' : ''}"
+                    onclick="state.quizSession.currentIndex = ${idx}; render();"
+                    title="Urutan ${idx + 1} • Soal Asli #${item.id}"
+                  >
+                    ${item.id}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; font-size:0.74rem; color:var(--text-secondary); margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
+              <span style="display:flex; align-items:center; gap:0.35rem;"><i style="width:10px;height:10px;border-radius:3px;background:rgba(30,41,59,0.8);border:1px solid var(--border-subtle);display:inline-block;"></i> Kosong</span>
+              <span style="display:flex; align-items:center; gap:0.35rem;"><i style="width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block;"></i> Terjawab</span>
+              <span style="display:flex; align-items:center; gap:0.35rem;"><i style="width:8px;height:8px;border-radius:50%;background:var(--warning);display:inline-block;"></i> Ditandai</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 6F. HALAMAN HASIL LATIHAN ---
+    function inspectReviewQuestion(idx) {
+      const res = state.lastResult;
+      if (!res || !res.details[idx]) return;
+      const item = res.details[idx];
+      const q = item.question;
+
+      const userSet = item.userAnswer === '-' ? [] : item.userAnswer.split('');
+      const keySet = item.correctAnswer === '-' ? [] : item.correctAnswer.split('');
+
+      const optionsHtml = ['A', 'B', 'C', 'D', 'E'].map(opt => {
+        const isUser = userSet.includes(opt);
+        const isKey = keySet.includes(opt);
+        let border = 'var(--border-subtle)';
+        let bg = 'rgba(30,41,59,0.45)';
+        let tag = '';
+
+        if (isKey && isUser) {
+          border = 'rgba(16,185,129,0.6)';
+          bg = 'rgba(16,185,129,0.16)';
+          tag = '<span class="badge badge-success">✓ Jawaban Anda & Kunci</span>';
+        } else if (isKey) {
+          border = 'rgba(16,185,129,0.5)';
+          bg = 'rgba(16,185,129,0.1)';
+          tag = '<span class="badge badge-success">Kunci Jawaban</span>';
+        } else if (isUser) {
+          border = 'rgba(239,68,68,0.55)';
+          bg = 'rgba(239,68,68,0.14)';
+          tag = '<span class="badge badge-danger">✗ Jawaban Anda</span>';
+        }
+
+        return `
+          <div style="padding:0.75rem 0.9rem; border-radius:10px; border:1px solid ${border}; background:${bg}; margin-bottom:0.5rem; display:flex; align-items:flex-start; gap:0.65rem;">
+            <strong style="color:#fff;">${opt}.</strong>
+            <div style="flex:1; color:var(--text-primary); font-size:0.86rem;">${q.options[opt]}</div>
+            ${tag}
+          </div>
+        `;
+      }).join('');
+
+      showModal({
+        title: `Detail Soal #${q.id} (${q.type === 'multiple' ? 'PG Kompleks' : 'Pilihan Tunggal'})`,
+        bodyHtml: `
+          <div style="color:var(--text-primary); white-space:pre-line; margin-bottom:1rem; line-height:1.6;">${q.id}. ${q.question}</div>
+          ${optionsHtml}
+        `,
+        actions: [
+          { label: 'Tutup', className: 'btn-primary' }
+        ]
+      });
+    }
+
+    function renderResultView() {
+      const res = state.lastResult;
+      if (!res) return renderDashboard();
+
+      const wrongIdsInSession = res.details.filter(d => d.status === 'wrong').map(d => d.question.id);
+
+      return `
+        <div class="card" style="margin-bottom:1.4rem; background: linear-gradient(135deg, rgba(30,41,59,0.85), rgba(17,24,39,0.92)); border-color: rgba(129,140,248,0.32);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.25rem;">
+            <div>
+              <span class="badge badge-accent" style="margin-bottom:0.5rem;">${res.modeLabel} • ${res.date}</span>
+              <h2 style="font-size:1.45rem; font-weight:800;">Hasil Evaluasi Latihan</h2>
+              <p style="color:var(--text-secondary); font-size:0.88rem; margin-top:0.2rem;">
+                Total Dikerjakan: ${res.total} Soal • Akurasi: ${res.accuracy}%
+                ${res.useTimer ? ` • Durasi: ${formatDuration(res.duration)}` : ''}
+              </p>
+            </div>
+
+            <div style="text-align:center; padding:0.9rem 1.5rem; border-radius:var(--radius-lg); background:rgba(99,102,241,0.18); border:1px solid rgba(129,140,248,0.45);">
+              <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:#c7d2fe;">Skor Akhir</div>
+              <div style="font-size:2.35rem; font-weight:800; line-height:1.1; color:#fff;">${res.score}<span style="font-size:1rem; color:#a5b4fc;">/100</span></div>
+            </div>
+          </div>
+
+          <div class="stats-grid" style="margin-top:1.35rem; margin-bottom:0;">
+            <div class="card" style="padding:0.95rem; background:var(--success-bg); border-color:rgba(16,185,129,0.32);">
+              <div style="font-size:0.78rem; color:#6ee7b7;">Jawaban Benar</div>
+              <div style="font-size:1.5rem; font-weight:800; color:#fff;">${res.correctCount}</div>
+            </div>
+            <div class="card" style="padding:0.95rem; background:var(--danger-bg); border-color:rgba(239,68,68,0.32);">
+              <div style="font-size:0.78rem; color:#fca5a5;">Jawaban Salah</div>
+              <div style="font-size:1.5rem; font-weight:800; color:#fff;">${res.wrongCount}</div>
+            </div>
+            <div class="card" style="padding:0.95rem; background:rgba(100,116,139,0.14); border-color:var(--border-subtle);">
+              <div style="font-size:0.78rem; color:var(--text-secondary);">Tidak Dijawab (Kosong)</div>
+              <div style="font-size:1.5rem; font-weight:800; color:#fff;">${res.emptyCount}</div>
+            </div>
+            <div class="card" style="padding:0.95rem; background:rgba(99,102,241,0.12); border-color:rgba(99,102,241,0.28);">
+              <div style="font-size:0.78rem; color:#c7d2fe;">Persentase Akurasi</div>
+              <div style="font-size:1.5rem; font-weight:800; color:#fff;">${res.accuracy}%</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.5rem;">
+          <button class="btn btn-primary" onclick="startQuizSession(${JSON.stringify(res.details.map(d => d.question.id))})">
+            🔄 Ulangi Latihan Ini
+          </button>
+          ${wrongIdsInSession.length > 0 ? `
+            <button class="btn btn-danger" onclick="startQuizSession(${JSON.stringify(wrongIdsInSession)})">
+              🎯 Latihan Soal yang Salah (${wrongIdsInSession.length})
+            </button>
+          ` : ''}
+          <button class="btn btn-secondary" onclick="navigateTo('dashboard')">
+            Kembali ke Dashboard
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.02rem; font-weight:700; margin-bottom:0.3rem;">Review Jawaban Per Soal</h3>
+          <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:1.1rem;">Klik tombol "Lihat Soal" untuk meninjau teks pertanyaan dan opsi jawaban secara lengkap.</p>
+
+          ${res.details.map((item, idx) => {
+            const cls = item.status === 'correct' ? 'review-correct' : (item.status === 'wrong' ? 'review-wrong' : 'review-empty');
+            const badgeCls = item.status === 'correct' ? 'badge-success' : (item.status === 'wrong' ? 'badge-danger' : '');
+            const statusText = item.status === 'correct' ? '✓ Benar' : (item.status === 'wrong' ? '✗ Salah' : '• Kosong');
+
+            return `
+              <div class="review-item ${cls}">
+                <div style="flex:1; min-width:220px;">
+                  <div style="display:flex; align-items:center; gap:0.55rem; margin-bottom:0.3rem;">
+                    <strong>Soal #${item.question.id}</strong>
+                    <span class="badge ${badgeCls}">${statusText}</span>
+                    <span style="font-size:0.75rem; color:var(--text-muted);">${item.question.type === 'multiple' ? 'PG Kompleks' : 'Pilihan Tunggal'}</span>
+                  </div>
+                  <div style="font-size:0.84rem; color:var(--text-secondary); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+                    ${item.question.question}
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+                  <div style="font-size:0.82rem;">
+                    <span style="color:var(--text-muted);">Jawaban Anda:</span>
+                    <strong style="color:#fff; margin-left:0.2rem;">${item.userAnswer}</strong>
+                  </div>
+                  <div style="font-size:0.82rem;">
+                    <span style="color:var(--text-muted);">Kunci:</span>
+                    <strong style="color:#6ee7b7; margin-left:0.2rem;">${item.correctAnswer}</strong>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" onclick="inspectReviewQuestion(${idx})">
+                    Lihat Soal
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // --- 6G. RIWAYAT LATIHAN ---
+    function confirmClearHistory() {
+      showModal({
+        title: 'Hapus Semua Riwayat Latihan?',
+        bodyHtml: 'Seluruh catatan riwayat pengerjaan dan daftar evaluasi soal salah akan dihapus dari browser Anda. Kunci jawaban Anda tetap aman dan tidak akan terhapus.',
+        actions: [
+          { label: 'Batal', className: 'btn-secondary' },
+          {
+            label: 'Ya, Hapus Riwayat',
+            className: 'btn-danger',
+            onClick: () => {
+              state.history = [];
+              state.answeredIds.clear();
+              state.wrongIds.clear();
+              saveHistoryToStorage();
+              showToast('Riwayat latihan berhasil dihapus.');
+              render();
+            }
+          }
+        ]
+      });
+    }
+
+    function renderHistoryView() {
+      return `
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.85rem; margin-bottom:1.15rem;">
+            <div>
+              <h3 style="font-size:1.05rem; font-weight:700;">Riwayat Sesi Latihan</h3>
+              <p style="font-size:0.83rem; color:var(--text-secondary);">Catatan seluruh latihan yang pernah diselesaikan di perangkat ini.</p>
+            </div>
+            ${state.history.length > 0 ? `
+              <button class="btn btn-danger btn-sm" onclick="confirmClearHistory()">
+                Hapus Semua Riwayat
+              </button>
+            ` : ''}
+          </div>
+
+          ${state.history.length === 0 ? `
+            <div style="padding:2.5rem 1rem; text-align:center; border:1px dashed var(--border-subtle); border-radius:var(--radius-md); color:var(--text-secondary);">
+              <p style="font-size:0.95rem; font-weight:600; color:var(--text-primary); margin-bottom:0.35rem;">Belum Ada Riwayat Latihan</p>
+              <p style="font-size:0.84rem; margin-bottom:1rem;">Mulai kerjakan latihan soal untuk melihat statistik dan perkembangan nilai Anda di sini.</p>
+              <button class="btn btn-primary btn-sm" onclick="navigateTo('practice')">Mulai Latihan Pertama</button>
+            </div>
+          ` : `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Jenis Latihan</th>
+                    <th>Jumlah Soal</th>
+                    <th>Nilai</th>
+                    <th>Benar / Salah / Kosong</th>
+                    <th>Urutan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.history.map(h => `
+                    <tr>
+                      <td style="white-space:nowrap;">${h.date}</td>
+                      <td><strong>${h.modeLabel}</strong></td>
+                      <td>${h.total} Soal</td>
+                      <td>
+                        <span class="badge ${h.score >= 75 ? 'badge-success' : (h.score >= 50 ? 'badge-warning' : 'badge-danger')}">
+                          ${h.score} / 100
+                        </span>
+                      </td>
+                      <td>
+                        <span style="color:#6ee7b7; font-weight:600;">${h.correctCount} Benar</span> •
+                        <span style="color:#fca5a5;">${h.wrongCount} Salah</span> •
+                        <span style="color:var(--text-muted);">${h.emptyCount || 0} Kosong</span>
+                      </td>
+                      <td>${h.shuffled ? '🔀 Diacak' : 'Berurutan'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // Jalankan inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
